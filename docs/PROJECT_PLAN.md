@@ -1,0 +1,20 @@
+# Mazufa HDD Diagnostics & Repair 3.0
+
+Status: planning / prototype, not production-ready. Windows PowerShell 5.1, C# engine, WinForms, smartmontools 7.5. GPL-3.0 project.
+
+## Requirements
+- Discover physical SATA/USB disks, virtual Storage Spaces disks, pools, members, controllers, partitions and volumes. Match device identities by serial and capacity; never trust drive letter alone.
+- Collect SMART attributes, error logs, self-test history, temperature, Windows reliability counters and event logs. Distinguish unsupported values from zero.
+- Read-only surface testing with aligned blocks, cancellation, bounded retries, latency and error logging, progress and ETA. Stop on deteriorating health or temperature. Prioritize recovery before stress testing.
+- Interactive maps for virtual disk and each physical member: gray untested, green successful read, orange slow, red failed. Zoom, range details, LBA and latency; distinguish aggregate blocks from individually tested sectors.
+- Compare before/after SMART, pending and reallocated counts, and self-test outcomes. Report repair eligibility and limitations; firmware remapping is not physical repair. No automatic destructive operations. Evaluate refurbishment workflows on synthetic disk images only during development.
+- Export CSV/JSON/HTML and map PNG, timestamped logs outside target. Redact serials and private paths in public reports.
+
+## Architecture
+src/GUI, Engine, SMART, StorageSpaces, SurfaceScan, SectorRepair (assessment and simulation), Reporting; tests/ and scripts/. Single launch script; modular implementation. Background workers must not block UI. 64-bit offsets and 512/4096-byte sector support.
+
+## Backlog
+1. Import and review existing prototypes. 2. Device discovery and SMART parsing. 3. Mock provider and unit tests. 4. Read-only engine and interactive map. 5. Thermal monitoring and cancellation. 6. Recovery readiness and repair assessment. 7. Report exports and integrated GUI. 8. Windows integration tests on disposable images and separate test hardware. 9. Package and document release.
+
+## Acceptance
+No writes to source disks; reject ambiguous identities; correctly identify Storage Spaces Simple as nonredundant; handle USB disconnects and unsupported SMART; verify 64-bit offsets, cancellation, temperature alarms, accurate map coverage and reproducible reports. No claim of repaired physical damage or guaranteed reliability. Actual hardware refurbishment requires verified independent backup and qualified assessment. Do not test against production storage. Feature branches and draft PRs only; no merge to main without owner approval. Report actual tests and outstanding work.
