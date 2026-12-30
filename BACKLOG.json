@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "project": "Mazufa HDD Diagnostics & Repair 3.0",
+  "updated": "2026-12-31",
+  "execution_branch": "feature/initial-development",
+  "pr": 1,
+  "baseline_commit": "17542916ff7f24d0d7485ff2f7d8d15416634165",
+  "status_values": [
+    "pending",
+    "in_progress",
+    "blocked",
+    "done"
+  ],
+  "next_task": "P0-01",
+  "tasks": [
+    {
+      "id": "P0-01",
+      "phase": "P0",
+      "title": "Reconcile repository, original requirements and baseline",
+      "depends_on": [],
+      "paths": [
+        "docs/IMPLEMENTATION_GUIDE.md",
+        "docs/PROTOTYPE_AUDIT.md"
+      ],
+      "acceptance": "Verify current branch, list tracked files, record baseline test results and prototype source availability; do not claim tests passed without evidence.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P1-01",
+      "phase": "P1",
+      "title": "Complete device identity and Storage Spaces topology",
+      "depends_on": [
+        "P0-01"
+      ],
+      "paths": [
+        "src/StorageSpaces/Inventory.psm1"
+      ],
+      "acceptance": "Synthetic SATA/USB, ambiguous serial, duplicate capacity, missing ID, device re-enumeration, pool/member/virtual mapping, simple/thin nonredundancy and unverified mappings.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P1-02",
+      "phase": "P1",
+      "title": "Harden SMART parser and read-only collector",
+      "depends_on": [
+        "P0-01"
+      ],
+      "paths": [
+        "src/SMART/Smart.psm1"
+      ],
+      "acceptance": "Fixtures for exit-bit masks, missing/duplicate/malformed attributes, unsupported protocols, timeout, health failure, error/self-test logs; no real calls in tests.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P1-03",
+      "phase": "P1",
+      "title": "Reliability, controller and event collectors",
+      "depends_on": [
+        "P1-01",
+        "P1-02"
+      ],
+      "paths": [
+        "src/StorageSpaces",
+        "src/SMART"
+      ],
+      "acceptance": "Match events conservatively to device identity, preserve unknowns, bounded time windows, timeout/permission failures, privacy redaction.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P2-01",
+      "phase": "P2",
+      "title": "C# contracts, deterministic mock and image providers",
+      "depends_on": [
+        "P1-01",
+        "P1-02"
+      ],
+      "paths": [
+        "src/Engine",
+        "src/SurfaceScan"
+      ],
+      "acceptance": "64-bit ranges, 512/4096 alignment, >2 TB sparse logical fixtures, deterministic latency, errors, disconnects, short reads, cancellation; no physical access in automated tests.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P2-02",
+      "phase": "P2",
+      "title": "Read-only scanning engine and policy preflight",
+      "depends_on": [
+        "P2-01",
+        "P1-03"
+      ],
+      "paths": [
+        "src/SurfaceScan",
+        "src/Engine"
+      ],
+      "acceptance": "Read-only interface, bounds, overflow checks, stable identity revalidation, bounded retries, first error policy for degraded disks, exact coverage, safe cancellation; physical adapter disabled in development until separately approved.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-01",
+      "phase": "P2",
+      "title": "Job snapshots and deterministic test provider",
+      "depends_on": [
+        "P2-01"
+      ],
+      "paths": [
+        "src/Engine"
+      ],
+      "acceptance": "Immutable state and device/job IDs; deterministic counters, time and error data; conform to dashboard specification.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-02",
+      "phase": "P3",
+      "title": "Background jobs and independent cards",
+      "depends_on": [
+        "LD-01",
+        "P2-02"
+      ],
+      "paths": [
+        "src/Engine",
+        "src/GUI"
+      ],
+      "acceptance": "Independent UI snapshots, no blocking, scheduler limits, explicit job versus window lifetime.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-03",
+      "phase": "P3",
+      "title": "Progress, throughput and ETA",
+      "depends_on": [
+        "LD-01"
+      ],
+      "paths": [
+        "src/Engine"
+      ],
+      "acceptance": "Byte-weighted progress, reliable rate computation, unknown/zero/stalled totals, failed versus successful counters and aggregate rates.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-04",
+      "phase": "P3",
+      "title": "Interactive maps, charts and accessible UI",
+      "depends_on": [
+        "LD-02",
+        "LD-03"
+      ],
+      "paths": [
+        "src/GUI",
+        "src/SurfaceScan"
+      ],
+      "acceptance": "Virtual/member maps with exact coverage; zoom, LBA range details, text labels, resize, keyboard and readable colors.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-05",
+      "phase": "P4",
+      "title": "SMART and thermal telemetry",
+      "depends_on": [
+        "P1-03",
+        "LD-02"
+      ],
+      "paths": [
+        "src/SMART",
+        "src/Engine",
+        "src/GUI"
+      ],
+      "acceptance": "Conservative configurable thresholds, stale/unknown handling, before/after comparison, health deterioration and stop notifications.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-06",
+      "phase": "P4",
+      "title": "Cancellation, shutdown and job scheduling",
+      "depends_on": [
+        "LD-02",
+        "LD-05"
+      ],
+      "paths": [
+        "src/Engine",
+        "src/GUI"
+      ],
+      "acceptance": "Default one heavy job, independent cancellation, close does not silently cancel, disconnect/identity change fails closed, no auto-resume.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-07",
+      "phase": "P4",
+      "title": "Reports and privacy-safe logs",
+      "depends_on": [
+        "LD-03",
+        "LD-04",
+        "LD-05",
+        "LD-06"
+      ],
+      "paths": [
+        "src/Reporting"
+      ],
+      "acceptance": "CSV/JSON/HTML/PNG, timestamped logs, schema version, safe output destination, correct totals, escaping, redaction.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P5-01",
+      "phase": "P5",
+      "title": "Recovery readiness and repair assessment",
+      "depends_on": [
+        "LD-05",
+        "LD-07"
+      ],
+      "paths": [
+        "src/SectorRepair"
+      ],
+      "acceptance": "Model verified independent restoration evidence and health uncertainty; before/after counters, classify without guarantees, block unsafe or unknown cases.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P5-02",
+      "phase": "P5",
+      "title": "Refurbishment simulation on disposable images",
+      "depends_on": [
+        "P5-01",
+        "P2-01"
+      ],
+      "paths": [
+        "src/SectorRepair",
+        "tests"
+      ],
+      "acceptance": "Synthetic only, explicit simulation labels, no raw device write capability, reject arbitrary device paths and originals.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P6-01",
+      "phase": "P6",
+      "title": "Integrated GUI and single launcher",
+      "depends_on": [
+        "P5-02",
+        "LD-04",
+        "LD-06",
+        "LD-07"
+      ],
+      "paths": [
+        "src/GUI",
+        "scripts"
+      ],
+      "acceptance": "Single PowerShell 5.1 launcher, startup capability checks, mock mode default, no fixed IDs, read-only adapters, clear unavailable features.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-08",
+      "phase": "P6",
+      "title": "Windows regression and integration tests",
+      "depends_on": [
+        "P6-01"
+      ],
+      "paths": [
+        "tests",
+        ".github/workflows/synthetic-tests.yml"
+      ],
+      "acceptance": "Synthetic/device-mock and disposable image cases inclusive of all handbook and dashboard tests; local Windows proof required for UI tests; no production disks.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P6-02",
+      "phase": "P6",
+      "title": "Dependency, license and packaging review",
+      "depends_on": [
+        "P6-01",
+        "LD-08"
+      ],
+      "paths": [
+        "scripts",
+        "docs"
+      ],
+      "acceptance": "GPL-3.0 compatibility, dependency provenance, reproducible artifact, installer dry-run and rollback; no auto-install, release or spending.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "LD-09",
+      "phase": "P6",
+      "title": "User guide and release readiness evidence",
+      "depends_on": [
+        "P6-02",
+        "LD-08"
+      ],
+      "paths": [
+        "README.md",
+        "docs"
+      ],
+      "acceptance": "Screenshots from working UI, setup, safe usage, limitations, actual test evidence, open gaps, release checklist and owner approval.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "P6-03",
+      "phase": "P6",
+      "title": "Owner review and release gate",
+      "depends_on": [
+        "LD-09"
+      ],
+      "paths": [
+        "docs"
+      ],
+      "acceptance": "Prepare draft PR and release candidate evidence; no merge or publication without explicit owner approval; physical testing separate.",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    }
+  ]
+}
