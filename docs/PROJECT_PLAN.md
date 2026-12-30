@@ -21,3 +21,10 @@ No writes to source disks; reject ambiguous identities; correctly identify Stora
 
 ## Live Diagnostics Dashboard (owner-approved extension, 2026-12-30)
 Implement the [Live Diagnostics Dashboard specification](LIVE_DIAGNOSTICS_DASHBOARD.md) as part of backlog items 3–8, starting with mock job snapshots and tests (LD-01). Follow its LD-01–LD-09 acceptance checklist. Reuse existing modules and maintain all safety gates. This documents approved scope only; implementation and Windows verification remain pending.
+
+## Full autonomous implementation handover (2026-12-31)
+- [Implementation guide](IMPLEMENTATION_GUIDE.md): complete privacy-sanitized functional specification, architecture, development phases P0–P6, safety policy and acceptance/test strategy reconciled with the original handbook.
+- [Machine-readable backlog](../BACKLOG.json): dependency-ordered tasks with evidence and status fields. First task P0-01; LD-01–LD-09 integrated.
+- [Agent instructions](../AGENTS.md): repository-scoped execution and testing workflow.
+
+Read these together with the prototype audit and dashboard spec. The guide clarifies that many concurrent dashboard jobs may be displayed, while heavy I/O defaults to one job and real hardware tests require separate owner authorization. No automatic writes or repair of real devices in this development scope. This repository is separate from Mazufa Local AI and Dataholvi2. All development remains on the existing feature branch and draft PR; do not merge main.
