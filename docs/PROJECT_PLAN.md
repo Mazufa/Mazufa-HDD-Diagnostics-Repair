@@ -18,3 +18,6 @@ src/GUI, Engine, SMART, StorageSpaces, SurfaceScan, SectorRepair (assessment and
 
 ## Acceptance
 No writes to source disks; reject ambiguous identities; correctly identify Storage Spaces Simple as nonredundant; handle USB disconnects and unsupported SMART; verify 64-bit offsets, cancellation, temperature alarms, accurate map coverage and reproducible reports. No claim of repaired physical damage or guaranteed reliability. Actual hardware refurbishment requires verified independent backup and qualified assessment. Do not test against production storage. Feature branches and draft PRs only; no merge to main without owner approval. Report actual tests and outstanding work.
+
+## Live Diagnostics Dashboard (owner-approved extension, 2026-12-30)
+Implement the [Live Diagnostics Dashboard specification](LIVE_DIAGNOSTICS_DASHBOARD.md) as part of backlog items 3–8, starting with mock job snapshots and tests (LD-01). Follow its LD-01–LD-09 acceptance checklist. Reuse existing modules and maintain all safety gates. This documents approved scope only; implementation and Windows verification remain pending.
